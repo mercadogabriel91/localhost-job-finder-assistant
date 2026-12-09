@@ -1,6 +1,6 @@
 # Backend
 
-Python package for the FastAPI API (SPEC-03+) and shared SQLAlchemy models / Alembic migrations (SPEC-02).
+FastAPI API + shared SQLAlchemy models / Alembic migrations.
 
 ## Setup
 
@@ -12,6 +12,25 @@ uv sync
 ```
 
 `DATABASE_URL` comes from the repo-root `.env` (default host port **5433** so it does not clash with a local Postgres on 5432).
+
+## Run API (Docker)
+
+```bash
+# from repo root
+docker compose up --build api db
+```
+
+- Health: `GET http://localhost:8000/health`
+- Ready (DB check): `GET http://localhost:8000/ready`
+- OpenAPI: `http://localhost:8000/docs`
+
+Local (without Docker for the API):
+
+```bash
+# from backend/, with db already up
+set -a && source ../.env && set +a
+uv run uvicorn app.main:app --reload --port 8000
+```
 
 ## Migrations
 

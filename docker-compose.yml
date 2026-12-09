@@ -18,10 +18,7 @@ services:
       retries: 10
       start_period: 5s
 
-  # Stub shells — filled in by SPEC-03 (api) and SPEC-07 (web).
-  # Start with: docker compose --profile app up -d
   api:
-    profiles: ["app"]
     build:
       context: ./backend
     container_name: jobswipe-api
@@ -29,6 +26,7 @@ services:
     env_file:
       - .env
     environment:
+      # Inside the compose network, talk to the db service on 5432.
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-changeme}@db:5432/${POSTGRES_DB:-jobswipe}
     ports:
       - "${API_PORT:-8000}:8000"
@@ -38,6 +36,8 @@ services:
       db:
         condition: service_healthy
 
+  # Stub shell — filled in by SPEC-07 (web).
+  # Start with: docker compose --profile app up -d web
   web:
     profiles: ["app"]
     build:
