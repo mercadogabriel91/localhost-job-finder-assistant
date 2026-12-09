@@ -1,0 +1,38 @@
+# Progress tracker
+
+**Agents: update this file when you start and finish a spec.**  
+Statuses: `todo` | `in_progress` | `done` | `blocked`
+
+| Spec | Title | Status | Started | Completed | Notes |
+|------|-------|--------|---------|-----------|-------|
+| [00](SPECS/00-agent-protocol-and-docs.md) | Agent protocol + architecture docs | `done` | 2026-12-09 | 2026-12-09 | Specs tree, AGENTS.md, architecture, decisions authored |
+| [01](SPECS/01-repo-skeleton-and-compose.md) | Repo skeleton + Docker Compose shell | `done` | 2026-12-09 | 2026-12-09 | Compose + dirs + .env.example; `db` healthy; api/web stubbed under profile `app` |
+| [02](SPECS/02-postgres-schema.md) | Postgres schema + migrations | `todo` | | | |
+| [03](SPECS/03-fastapi-skeleton.md) | FastAPI skeleton + DB wiring | `todo` | | | |
+| [04](SPECS/04-jobs-api.md) | Jobs ingest + swipe queue API | `todo` | | | |
+| [05](SPECS/05-swipe-and-applications-api.md) | Swipe yes/no + applications API | `todo` | | | |
+| [06](SPECS/06-artifact-storage.md) | Local artifact storage + file serving | `todo` | | | |
+| [07](SPECS/07-react-scaffold.md) | React/Vite scaffold + API client | `todo` | | | |
+| [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `todo` | | | |
+| [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `todo` | | | |
+| [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `todo` | | | |
+| [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `todo` | | | |
+| [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `todo` | | | |
+| [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `todo` | | | |
+| [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `todo` | | | |
+| [15](SPECS/15-smoke-seed-and-readme.md) | Seed data, smoke test, root README | `todo` | | | |
+
+## Blockers / decisions log
+
+| Date | Item | Resolution |
+|------|------|------------|
+| 2026-12-09 | No external LLM API keys | Cursor subscription + local MCP only |
+| 2026-12-09 | Auto-apply | Out of scope; human submits applications |
+| 2026-12-09 | CV input | Local only: `data/cv/base.md` + `data/cv/base.screenshot.png` (gitignored; never commit) |
+| 2026-12-09 | Git remote | `origin` = `git@github.com:mercadogabriel91/localhost-job-finder-assistant.git` (cloned; initial push pending first commit) |
+| 2026-12-09 | Secrets policy | Never commit `.env`, real CV, application PDFs/MD, keys; see `docs/security.md` + hardened `.gitignore` |
+
+## How to pick work
+
+1. First row with Status `todo` whose dependency specs are all `done`.
+2. If something is `blocked`, do not skip ahead past it unless the blocker is unrelated to later specs (prefer fixing the blocker).

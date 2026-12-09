@@ -1,0 +1,68 @@
+# --- Secrets & local env ---
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+**/secrets/**
+**/secret/**
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- Node ---
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# --- Docker / DB local state ---
+postgres_data/
+*.sql.gz
+*.dump
+
+# --- Personal CV & application packets (NEVER commit real ones) ---
+data/cv/base.md
+data/cv/base.screenshot.*
+data/cv/*screenshot*
+data/cv/*.pdf
+data/cv/*.docx
+data/applications/**
+!data/applications/.gitkeep
+!data/cv/.gitkeep
+!data/cv/base.example.md
+
+# --- Generated / runtime ---
+data/tmp/
+*.log
+logs/
+
+# --- Cursor local overrides (examples are OK) ---
+.cursor/mcp.json
+!.cursor/mcp.json.example
