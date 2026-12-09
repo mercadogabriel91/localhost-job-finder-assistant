@@ -7,7 +7,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 |------|-------|--------|---------|-----------|-------|
 | [00](SPECS/00-agent-protocol-and-docs.md) | Agent protocol + architecture docs | `done` | 2026-12-09 | 2026-12-09 | Specs tree, AGENTS.md, architecture, decisions authored |
 | [01](SPECS/01-repo-skeleton-and-compose.md) | Repo skeleton + Docker Compose shell | `done` | 2026-12-09 | 2026-12-09 | Compose + dirs + .env.example; `db` healthy; api/web stubbed under profile `app` |
-| [02](SPECS/02-postgres-schema.md) | Postgres schema + migrations | `todo` | | | |
+| [02](SPECS/02-postgres-schema.md) | Postgres schema + migrations | `done` | 2026-12-09 | 2026-12-09 | Alembic + SQLAlchemy models (`jobs`, `swipe_decisions`, `applications`, `skill_profile`); host DB port default 5433 |
 | [03](SPECS/03-fastapi-skeleton.md) | FastAPI skeleton + DB wiring | `todo` | | | |
 | [04](SPECS/04-jobs-api.md) | Jobs ingest + swipe queue API | `todo` | | | |
 | [05](SPECS/05-swipe-and-applications-api.md) | Swipe yes/no + applications API | `todo` | | | |
@@ -31,6 +31,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | 2026-12-09 | CV input | Local only: `data/cv/base.md` + `data/cv/base.screenshot.png` (gitignored; never commit) |
 | 2026-12-09 | Git remote | `origin` = `git@github.com:mercadogabriel91/localhost-job-finder-assistant.git` (cloned; initial push pending first commit) |
 | 2026-12-09 | Secrets policy | Never commit `.env`, real CV, application PDFs/MD, keys; see `docs/security.md` + hardened `.gitignore` |
+| 2026-12-09 | Postgres host port | Default `POSTGRES_PORT=5433` (compose → container 5432) to avoid macOS Homebrew Postgres on 5432 |
 
 ## How to pick work
 
