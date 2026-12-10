@@ -23,6 +23,13 @@ docker compose up --build api db
 - Health: `GET http://localhost:8000/health`
 - Ready (DB check): `GET http://localhost:8000/ready`
 - OpenAPI: `http://localhost:8000/docs`
+- Artifacts: `GET /api/applications/{id}/files/{cv_pdf|cv_md|cover_pdf|cover_md}`
+
+### Local CV + generated files
+
+Place your real CV at **`data/cv/base.md`** (repo root; gitignored). Optional reference screenshot: `data/cv/base.screenshot.png`.
+
+Generated packets land under `data/applications/<application_id>/` (`cv.md` / `cv.pdf`, optional `cover.md` / `cover.pdf`). Paths stored in Postgres are **relative to `DATA_DIR`** (e.g. `applications/<id>/cv.pdf`). Compose mounts `./data` → `/data` and sets `DATA_DIR=/data`.
 
 Local (without Docker for the API):
 

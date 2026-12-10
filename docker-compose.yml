@@ -28,9 +28,11 @@ services:
     environment:
       # Inside the compose network, talk to the db service on 5432.
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-changeme}@db:5432/${POSTGRES_DB:-jobswipe}
+      DATA_DIR: /data
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
+      # Host ./data ↔ container /data (CV source + generated application packets)
       - ./data:/data
     depends_on:
       db:

@@ -7,7 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.db import check_db
-from app.routers import applications, jobs, swipe
+from app.routers import applications, files, jobs, swipe
 
 settings = get_settings()
 
@@ -24,6 +24,7 @@ app.add_middleware(
 app.include_router(jobs.router)
 app.include_router(swipe.router)
 app.include_router(applications.router)
+app.include_router(files.router)
 
 
 @app.get("/health")
