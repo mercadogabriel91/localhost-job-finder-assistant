@@ -14,7 +14,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [06](SPECS/06-artifact-storage.md) | Local artifact storage + file serving | `done` | 2026-12-10 | 2026-12-10 | `DATA_DIR` + `artifacts.py` safe-join; `GET /api/applications/{id}/files/{kind}`; compose `./data:/data`; relative DB paths |
 | [07](SPECS/07-react-scaffold.md) | React/Vite scaffold + API client | `done` | 2026-12-10 | 2026-12-10 | Vite+React+TS shell; Swipe/Applied placeholders; `src/api/client.ts`; `web` service (no profile); `VITE_API_BASE_URL` in `.env.example` |
 | [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `done` | 2026-12-10 | 2026-12-10 | `JobCard` + `SwipePage` deck; `api/jobs.ts`+`swipe.ts`; yes/no + cover checkbox, ←/→ keys, empty/loading/error, pending_generation toast |
-| [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `todo` | | | |
+| [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `done` | 2026-12-10 | 2026-12-10 | `AppliedPage` + `ApplicationRow`; `api/applications.ts`; status filter tabs; file links via `applicationFileUrl`; mark applied PATCH |
 | [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `todo` | | | |
 | [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `todo` | | | |
 | [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `todo` | | | |
