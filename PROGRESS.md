@@ -13,7 +13,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [05](SPECS/05-swipe-and-applications-api.md) | Swipe yes/no + applications API | `done` | 2026-12-10 | 2026-12-10 | `POST /api/swipe` (yes→app pending_generation, no→rejected, 409 on double); `GET/PATCH /api/applications` with joined job fields; routers/services/schemas under `backend/app/` |
 | [06](SPECS/06-artifact-storage.md) | Local artifact storage + file serving | `done` | 2026-12-10 | 2026-12-10 | `DATA_DIR` + `artifacts.py` safe-join; `GET /api/applications/{id}/files/{kind}`; compose `./data:/data`; relative DB paths |
 | [07](SPECS/07-react-scaffold.md) | React/Vite scaffold + API client | `done` | 2026-12-10 | 2026-12-10 | Vite+React+TS shell; Swipe/Applied placeholders; `src/api/client.ts`; `web` service (no profile); `VITE_API_BASE_URL` in `.env.example` |
-| [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `todo` | | | |
+| [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `done` | 2026-12-10 | 2026-12-10 | `JobCard` + `SwipePage` deck; `api/jobs.ts`+`swipe.ts`; yes/no + cover checkbox, ←/→ keys, empty/loading/error, pending_generation toast |
 | [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `todo` | | | |
 | [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `todo` | | | |
 | [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `todo` | | | |
