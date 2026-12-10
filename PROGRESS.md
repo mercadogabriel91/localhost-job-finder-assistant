@@ -10,7 +10,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [02](SPECS/02-postgres-schema.md) | Postgres schema + migrations | `done` | 2026-12-09 | 2026-12-09 | Alembic + SQLAlchemy models (`jobs`, `swipe_decisions`, `applications`, `skill_profile`); host DB port default 5433 |
 | [03](SPECS/03-fastapi-skeleton.md) | FastAPI skeleton + DB wiring | `done` | 2026-12-09 | 2026-12-09 | FastAPI app (`main`/`config`/`db`), CORS, `/health`+`/ready`, real Dockerfile; `api` no longer under compose profile |
 | [04](SPECS/04-jobs-api.md) | Jobs ingest + swipe queue API | `done` | 2026-12-09 | 2026-12-09 | `POST /api/jobs/ingest` upsert, `PATCH/GET /api/jobs/{id}`, `GET /api/jobs/queue` (excludes swiped); schemas/services/routers under `backend/app/` |
-| [05](SPECS/05-swipe-and-applications-api.md) | Swipe yes/no + applications API | `todo` | | | |
+| [05](SPECS/05-swipe-and-applications-api.md) | Swipe yes/no + applications API | `done` | 2026-12-10 | 2026-12-10 | `POST /api/swipe` (yes→app pending_generation, no→rejected, 409 on double); `GET/PATCH /api/applications` with joined job fields; routers/services/schemas under `backend/app/` |
 | [06](SPECS/06-artifact-storage.md) | Local artifact storage + file serving | `todo` | | | |
 | [07](SPECS/07-react-scaffold.md) | React/Vite scaffold + API client | `todo` | | | |
 | [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `todo` | | | |
