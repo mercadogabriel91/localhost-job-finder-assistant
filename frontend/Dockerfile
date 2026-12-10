@@ -1,4 +1,13 @@
-# Placeholder — replaced by SPEC-07 (React/Vite scaffold).
 FROM node:22-alpine
+
 WORKDIR /app
-CMD ["sh", "-c", "echo 'frontend stub — see SPEC-07'; sleep 3600"]
+
+COPY package.json package-lock.json* ./
+RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+COPY . .
+
+EXPOSE 5173
+
+# Dev server for v1 (SPEC-07). Bind all interfaces for Docker port publish.
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]

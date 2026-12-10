@@ -38,14 +38,14 @@ services:
       db:
         condition: service_healthy
 
-  # Stub shell — filled in by SPEC-07 (web).
-  # Start with: docker compose --profile app up -d web
   web:
-    profiles: ["app"]
     build:
       context: ./frontend
     container_name: jobswipe-web
     restart: unless-stopped
+    environment:
+      # Browser calls the host-published API, not the compose DNS name.
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     ports:
       - "${WEB_PORT:-5173}:5173"
     depends_on:
