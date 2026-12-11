@@ -18,7 +18,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `done` | 2026-12-10 | 2026-12-10 | `mcp_server/` MCPServer (mcp 2.x) stdio + `ping`; `API_BASE_URL`; README + `scripts/run-mcp.sh` + `scripts/mcp_ping_smoke.py`; draft `docs/cursor-mcp.example.json` |
 | [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `todo` | | | |
 | [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `todo` | | | |
-| [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `todo` | | | |
+| [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `todo` | | | Yes-swipe starts one Cursor SDK `Agent.prompt`; MCP loads JD + CV (no paste, no vendor API) |
 | [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `todo` | | | |
 | [15](SPECS/15-smoke-seed-and-readme.md) | Seed data, smoke test, root README | `todo` | | | |
 
@@ -26,7 +26,8 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 
 | Date | Item | Resolution |
 |------|------|------------|
-| 2026-12-09 | No external LLM API keys | Cursor subscription + local MCP only |
+| 2026-12-09 | No external LLM API keys | Cursor subscription + local MCP only. Reaffirmed 2026-12-10: no paid generation API |
+| 2026-12-10 | Fresh context per CV | Backend starts one Cursor SDK `Agent.prompt` per yes-swipe (local, not resumed). MCP loads that JD + base CV. Key bills the Cursor plan. See SPEC-13 |
 | 2026-12-09 | Auto-apply | Out of scope; human submits applications |
 | 2026-12-09 | CV input | Local only: `data/cv/base.md` + `data/cv/base.screenshot.png` (gitignored; never commit) |
 | 2026-12-09 | Git remote | `origin` = `git@github.com:mercadogabriel91/localhost-job-finder-assistant.git` (cloned; initial push pending first commit) |

@@ -25,7 +25,7 @@ Deterministic renderer: Markdown in → ATS-friendly PDF out (no LLM in this com
 ## Requirements
 
 1. System deps for WeasyPrint documented in Dockerfile (`api` or a shared image).
-2. Function lives in `backend/app/services/pdf_render.py` (or `mcp_server` shared module) — **one shared place** importable by API and MCP.
+2. Function lives in `backend/app/services/pdf_render.py` (or a module both the API and MCP can import) — **one shared place**. Cursor writes the Markdown; this function only renders it.
 3. Fail loudly if input md missing.
 
 ## Acceptance criteria

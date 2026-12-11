@@ -13,14 +13,14 @@ Document and add config snippets so a human + Cursor can run the daily loop with
 - `docs/workflow.md` with the daily loop:
   1. `docker compose up`
   2. Cursor: HiringCafe search (remote MCP) → `ingest_jobs` → score → queue
-  3. Human swipes in UI
-  4. Cursor: `list_pending_generations` → write variants → `save_generated_documents`
-  5. Human opens Applied gallery and applies manually
+  3. Human swipes in the UI. **Yes** returns immediately and the backend starts one Cursor SDK `Agent.prompt` for that application (local MCP loads the JD and base CV; no paste)
+  4. Human opens the Applied gallery, waits until status is `ready`, and applies manually with the new files
+  5. Optional: `POST /api/applications/{id}/generate` retries a `failed` row
 - Example Cursor MCP config for:
   - Local job-swipe MCP (stdio command)
   - HiringCafe `https://hiringcafe.com/api/mcp`
 - `docs/cursor-mcp.example.json` (or `.cursor/mcp.json.example`) — no secrets
-- Short troubleshooting: 429 from HiringCafe, empty queue, pending_generation stuck
+- Short troubleshooting: 429 from HiringCafe, empty queue, generation stuck (`CURSOR_API_KEY`, missing `data/cv/base.md`)
 
 ## Out of scope
 
@@ -36,7 +36,8 @@ Document and add config snippets so a human + Cursor can run the daily loop with
 ## Acceptance criteria
 
 - [ ] A new agent/human can connect both MCPs from the docs alone.
-- [ ] Workflow covers ingest → swipe → generate → apply.
+- [ ] Workflow covers ingest → score → swipe → automatic Cursor SDK generation → manual apply.
+- [ ] Workflow states that each yes-swipe starts a new local agent, the user does not paste the JD or CV, and usage bills the Cursor plan.
 
 ## Files to create/touch
 

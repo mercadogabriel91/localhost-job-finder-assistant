@@ -9,7 +9,7 @@ Local personal toolkit to:
 1. Ingest remote software-engineering jobs (via HiringCafe MCP + optional REST feeds)
 2. Score them against a Markdown CV (Cursor does LLM work — no external LLM API keys)
 3. Swipe yes/no in a Tinder-style React UI
-4. On yes: generate an ATS-oriented CV variant (+ cover letter when needed), store PDFs on disk, record paths in Postgres
+4. On yes: the backend starts a **new Cursor SDK agent** for that job only. The agent uses local MCP to read the JD + base CV and write an ATS CV variant (+ cover letter when needed). PDFs land on disk; paths go in Postgres
 5. You apply manually — **no auto-apply**
 
 Stack: **Docker Compose** → Postgres + FastAPI (Python) + React/Vite + local MCP server for Cursor.
@@ -57,5 +57,7 @@ job-swipe/
 
 - Human-in-the-loop apply only (open employer URL; user submits).
 - CV variants must **not invent skills** — only rephrase/reorder truthful content + JD keyword alignment.
-- Local MCP is how Cursor scores jobs and generates documents.
+- Scoring stays in a Cursor chat via local MCP. CV generation is a **Cursor SDK** `Agent.prompt` started by the backend, one new agent per application, never resumed. Do not add an OpenAI/Anthropic key.
+- `CURSOR_API_KEY` is a Cursor dashboard key and bills the existing Cursor plan. It lives only in gitignored `.env`.
+- The SDK agent must load the JD and base CV through MCP tools. The user does not paste them.
 - HiringCafe remote MCP (`https://hiringcafe.com/api/mcp`) is for search only; respect rate limits.
