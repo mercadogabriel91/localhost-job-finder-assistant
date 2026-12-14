@@ -65,10 +65,22 @@ def get_job(db: Session, job_id: UUID) -> Job | None:
     return db.get(Job, job_id)
 
 
-def patch_job(db: Session, job: Job, patch: JobPatch) -> Job:
+def patch_job(
+    db: Session,
+    job: Job,
+    patch: JobPatch,
+    settings: Settings | None = None,
+) -> Job:
+    """Update score/status. When match_score is set without an explicit status,
+    promote/demote between ingested↔queued using MATCH_THRESHOLD (default 0.8).
+    """
+    settings = settings or get_settings()
     data = patch.model_dump(exclude_unset=True)
+    status_forced = "status" in data
     for key, value in data.items():
         setattr(job, key, value)
+    if not status_forced and "match_score" in data and job.status in _MUTABLE_INGEST_STATUSES:
+        job.status = _status_for_score(job.match_score, settings.match_threshold)
     db.add(job)
     db.commit()
     db.refresh(job)
@@ -81,6 +93,18 @@ def list_queue(db: Session, *, limit: int = 20) -> list[Job]:
         .outerjoin(SwipeDecision, SwipeDecision.job_id == Job.id)
         .where(Job.status == "queued", SwipeDecision.id.is_(None))
         .order_by(Job.match_score.desc().nulls_last(), Job.created_at.asc())
+        .limit(limit)
+    )
+    return list(db.scalars(stmt).all())
+
+
+def list_unscored(db: Session, *, limit: int = 20) -> list[Job]:
+    """Jobs with no match_score yet and no swipe decision (MCP scoring queue)."""
+    stmt = (
+        select(Job)
+        .outerjoin(SwipeDecision, SwipeDecision.job_id == Job.id)
+        .where(Job.match_score.is_(None), SwipeDecision.id.is_(None))
+        .order_by(Job.created_at.asc())
         .limit(limit)
     )
     return list(db.scalars(stmt).all())

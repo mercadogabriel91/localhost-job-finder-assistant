@@ -27,6 +27,8 @@ Optional env (also reads repo-root `.env`):
 | Variable | Default | Meaning |
 |----------|---------|---------|
 | `API_BASE_URL` | `http://localhost:8000` | FastAPI base the tools will call |
+| `DATA_DIR` | `../data` | Artifact root (reads `cv/base.md` for scoring) |
+| `MATCH_THRESHOLD` | `0.8` | Score ≥ this → API queues the job |
 
 ## Run (host — primary)
 
@@ -60,7 +62,8 @@ Or against the module entrypoint via the inspector’s command UI:
 - Args: `run` `python` `-m` `mcp_server`
 - Cwd: `…/mcp_server`
 
-You should see tool **`ping`**. Calling it returns roughly:
+You should see **`ping`** plus job tools: `ingest_jobs`, `update_job_score`,
+`list_unscored_jobs`, `get_job`, `get_skill_profile`. Calling `ping` returns roughly:
 
 ```json
 { "ok": true, "api_base": "http://localhost:8000" }
@@ -71,6 +74,8 @@ You should see tool **`ping`**. Calling it returns roughly:
 ```bash
 cd mcp_server
 uv run python ../scripts/mcp_ping_smoke.py
+# With API up (docker compose): full ingest → score → queue check
+uv run python ../scripts/mcp_job_tools_smoke.py
 ```
 
 ## Cursor connector draft
@@ -103,12 +108,27 @@ mcp_server/                 ← uv project
 ├── README.md
 └── mcp_server/             ← importable package (`python -m mcp_server`)
     ├── __main__.py
-    ├── config.py           ← API_BASE_URL
-    └── server.py           ← MCPServer + tools
+    ├── api_client.py       ← httpx → FastAPI
+    ├── config.py           ← API_BASE_URL, DATA_DIR
+    ├── server.py           ← MCPServer + ping
+    └── tools/
+        └── jobs.py         ← ingest / score / list / get / skill_profile
 ```
+
+## Job tools (SPEC-11)
+
+| Tool | Calls |
+|------|--------|
+| `ingest_jobs` | `POST /api/jobs/ingest` |
+| `update_job_score` | `PATCH /api/jobs/{id}` (score ≥ 0.8 → queued) |
+| `list_unscored_jobs` | `GET /api/jobs?unscored=true` |
+| `get_job` | `GET /api/jobs/{id}` |
+| `get_skill_profile` | `GET /api/skill-profile` + read `data/cv/base.md` |
+
+Scoring notes (also in tool descriptions): do not invent skills; prefer remote SWE;
+default queue threshold 0.8.
 
 ## Out of scope (later specs)
 
-- Job ingest / scoring tools → SPEC-11
 - CV / cover generation tools → SPEC-13
 - Final dual-MCP workflow docs → SPEC-14

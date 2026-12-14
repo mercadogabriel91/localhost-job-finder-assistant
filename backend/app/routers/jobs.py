@@ -11,6 +11,7 @@ from app.db import get_db
 from app.schemas.jobs import (
     JobIngestItem,
     JobIngestResult,
+    JobListResponse,
     JobOut,
     JobPatch,
     JobQueueResponse,
@@ -42,6 +43,22 @@ def get_queue(
 ) -> JobQueueResponse:
     items = jobs_service.list_queue(db, limit=limit)
     return JobQueueResponse(items=items, limit=limit)
+
+
+@router.get("", response_model=JobListResponse)
+def list_jobs(
+    unscored: bool = Query(default=False),
+    limit: int = Query(default=20, ge=1, le=100),
+    db: Session = Depends(get_db),
+) -> JobListResponse:
+    """List jobs. Currently only `unscored=true` is supported (MCP scoring)."""
+    if not unscored:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Pass unscored=true to list jobs without a match_score",
+        )
+    items = jobs_service.list_unscored(db, limit=limit)
+    return JobListResponse(items=items, limit=limit, unscored=True)
 
 
 @router.get("/{job_id}", response_model=JobOut)

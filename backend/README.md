@@ -24,6 +24,8 @@ docker compose up --build api db
 - Ready (DB check): `GET http://localhost:8000/ready`
 - OpenAPI: `http://localhost:8000/docs`
 - Artifacts: `GET /api/applications/{id}/files/{cv_pdf|cv_md|cover_pdf|cover_md}`
+- Unscored jobs (MCP): `GET /api/jobs?unscored=true`
+- Skill profile (MCP): `GET /api/skill-profile` (latest row or null)
 
 ### Local CV + generated files
 

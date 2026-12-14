@@ -16,7 +16,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [08](SPECS/08-swipe-ui.md) | Tinder-style swipe UI | `done` | 2026-12-10 | 2026-12-10 | `JobCard` + `SwipePage` deck; `api/jobs.ts`+`swipe.ts`; yes/no + cover checkbox, ←/→ keys, empty/loading/error, pending_generation toast |
 | [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `done` | 2026-12-10 | 2026-12-10 | `AppliedPage` + `ApplicationRow`; `api/applications.ts`; status filter tabs; file links via `applicationFileUrl`; mark applied PATCH |
 | [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `done` | 2026-12-10 | 2026-12-10 | `mcp_server/` MCPServer (mcp 2.x) stdio + `ping`; `API_BASE_URL`; README + `scripts/run-mcp.sh` + `scripts/mcp_ping_smoke.py`; draft `docs/cursor-mcp.example.json` |
-| [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `todo` | | | |
+| [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `done` | 2026-12-14 | 2026-12-14 | MCP tools in `mcp_server/tools/jobs.py`; `GET /api/jobs?unscored=true`; `GET /api/skill-profile`; PATCH auto-queues ≥ threshold; smoke: `scripts/mcp_job_tools_smoke.py` |
 | [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `todo` | | | |
 | [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `todo` | | | Yes-swipe starts one Cursor SDK `Agent.prompt`; MCP loads JD + CV (no paste, no vendor API) |
 | [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `todo` | | | |

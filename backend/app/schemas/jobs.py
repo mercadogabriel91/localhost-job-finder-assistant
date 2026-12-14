@@ -89,3 +89,9 @@ class JobOut(BaseModel):
 class JobQueueResponse(BaseModel):
     items: list[JobOut]
     limit: int = Field(ge=1)
+
+
+class JobListResponse(BaseModel):
+    items: list[JobOut]
+    limit: int = Field(ge=1)
+    unscored: bool = False

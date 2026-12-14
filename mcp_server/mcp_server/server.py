@@ -4,8 +4,8 @@ How this fits together
 ----------------------
 Cursor (the MCP *host*) launches this process and speaks JSON-RPC over stdio.
 Each `@mcp.tool()` function becomes a callable tool the model can invoke after
-`tools/list` discovery. Later specs add ingest/score/generate tools; this file
-only proves the wire works with `ping`.
+`tools/list` discovery. Job ingest/score tools live in ``tools/jobs.py``;
+generation tools arrive in SPEC-13.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from typing import Any
 from mcp.server.mcpserver import MCPServer
 
 from mcp_server.config import get_settings
+from mcp_server.tools import jobs as job_tools
 
 # MCPServer is the high-level SDK API (called FastMCP in mcp 1.x).
 # @mcp.tool() registers a function the host discovers via tools/list.
@@ -33,6 +34,9 @@ def ping() -> dict[str, Any]:
         "ok": True,
         "api_base": settings.api_base_url.rstrip("/"),
     }
+
+
+job_tools.register(mcp)
 
 
 def main() -> None:
