@@ -33,6 +33,31 @@ Place your real CV at **`data/cv/base.md`** (repo root; gitignored). Optional re
 
 Generated packets land under `data/applications/<application_id>/` (`cv.md` / `cv.pdf`, optional `cover.md` / `cover.pdf`). Paths stored in Postgres are **relative to `DATA_DIR`** (e.g. `applications/<id>/cv.pdf`). Compose mounts `./data` → `/data` and sets `DATA_DIR=/data`.
 
+### Markdown → ATS PDF (SPEC-12)
+
+Shared renderer: `app.services.pdf_render.render_cv_pdf(md_path, pdf_path)` (WeasyPrint + `pdf_assets/ats.css`). Same function for CVs and cover letters.
+
+Smoke (example fictional CV → temp PDF + text extract check):
+
+```bash
+# from repo root
+./scripts/render-example-cv.sh
+```
+
+Render any Markdown locally (API image has WeasyPrint system libs; host needs Pango/Cairo fonts):
+
+```bash
+# via Docker (recommended)
+docker compose run --rm --no-deps \
+  -v "$(pwd)/data:/data:ro" -v /tmp:/out \
+  api uv run python -m app.services.pdf_render \
+  /data/cv/base.example.md /out/base.example.pdf
+
+# or on the host (from backend/, after `uv sync`)
+uv run python -m app.services.pdf_render ../data/cv/base.example.md /tmp/base.example.pdf
+```
+
+
 Local (without Docker for the API):
 
 ```bash
