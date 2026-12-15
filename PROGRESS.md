@@ -21,6 +21,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `todo` | | | Yes-swipe starts one Cursor SDK `Agent.prompt`; MCP loads JD + CV (no paste, no vendor API) |
 | [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `todo` | | | |
 | [15](SPECS/15-smoke-seed-and-readme.md) | Seed data, smoke test, root README | `todo` | | | |
+| [16](SPECS/16-local-openats-cv-audit.md) | Local OpenATS CV audit | `done` | 2026-12-15 | 2026-12-15 | [Offline workflow](docs/local-cv-audit.md); pinned OpenATS, compared a master candidate and two role variants against fixed job snapshots, verified PDF parsing; private artifacts under `data/tmp/cv-review/` |
 
 ## Blockers / decisions log
 
