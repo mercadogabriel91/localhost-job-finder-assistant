@@ -6,7 +6,7 @@ This repo is personal job-search tooling. Treat anything identifying or credenti
 
 | Category | Examples |
 |----------|----------|
-| Env / secrets | `.env`, API keys, DB passwords, tokens, private keys |
+| Env / secrets | `.env`, `CURSOR_API_KEY`, DB passwords, tokens, private keys |
 | Real CV | `data/cv/base.md`, screenshots, exported PDF/DOCX of your CV |
 | Application packets | Anything under `data/applications/` (tailored CVs, cover letters, PDFs) |
 | Local Cursor MCP config | `.cursor/mcp.json` (use `*.example` only) |
@@ -19,12 +19,19 @@ This repo is personal job-search tooling. Treat anything identifying or credenti
 - Specs, docs, source code, Dockerfiles
 - `docs/cursor-mcp.example.json` with no tokens
 
+## `CURSOR_API_KEY`
+
+- Create once at [Cursor Dashboard → Integrations](https://cursor.com/dashboard/integrations).
+- Store **only** in gitignored `.env`. `.env.example` keeps an empty placeholder.
+- The FastAPI process loads it via settings for Cursor SDK generation. Do **not** put it in `.cursor/mcp.json`, example JSON, Dockerfiles, source defaults, or docs as a real value.
+- If leaked: rotate the key in the dashboard; scrub git if it was committed (ask before history rewrite).
+
 ## Agent rules
 
 1. Before every commit: run `git status` and `git diff --cached`; reject anything under Never commit.
 2. Prefer writing secrets only into gitignored paths.
 3. If a secret is accidentally staged, `git restore --staged <file>` — if already committed, stop and tell the user (history rewrite needs explicit approval).
-4. Do not paste the user’s real CV, phone, address, or email into docs/specs/README.
+4. Do not paste the user’s real CV, phone, address, email, or `CURSOR_API_KEY` into docs/specs/README/chat.
 
 ## Quick check before push
 

@@ -3,10 +3,14 @@
     "job-swipe": {
       "command": "uv",
       "args": ["run", "python", "-m", "mcp_server"],
-      "cwd": "/ABS/PATH/TO/localhost-job-finder-assistant/mcp_server",
+      "cwd": "${workspaceFolder}/mcp_server",
       "env": {
-        "API_BASE_URL": "http://localhost:8000"
+        "API_BASE_URL": "http://localhost:8000",
+        "DATA_DIR": "${workspaceFolder}/data"
       }
+    },
+    "hiringcafe": {
+      "url": "https://hiringcafe.com/api/mcp"
     }
   }
 }

@@ -45,6 +45,10 @@ flowchart LR
 4. **Generate** — The API starts one Cursor SDK `Agent.prompt` for that application id. The agent calls local MCP, which reads the job description and `data/cv/base.md` (nothing is pasted). It rewrites the CV (+ cover letter when the swipe asked for one), saves Markdown, and the PDF renderer runs. Status becomes `ready` or `failed`. The agent is disposed. The next yes-swipe starts a different agent with only that job.
 5. **Apply** — UI shows apply URL + local files; user applies manually → optional status `applied`.
 
+## Daily use
+
+See [`workflow.md`](workflow.md) for dual-MCP setup (HiringCafe + local job-swipe), the ingest → score → swipe → SDK generate → manual apply loop, and troubleshooting (`CURSOR_API_KEY`, missing `data/cv/base.md`, HiringCafe 429).
+
 ## Non-goals (v1)
 
 - Auto-submit applications

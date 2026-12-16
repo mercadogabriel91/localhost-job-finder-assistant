@@ -19,7 +19,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `done` | 2026-12-14 | 2026-12-14 | MCP tools in `mcp_server/tools/jobs.py`; `GET /api/jobs?unscored=true`; `GET /api/skill-profile`; PATCH auto-queues ≥ threshold; smoke: `scripts/mcp_job_tools_smoke.py` |
 | [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `done` | 2026-12-14 | 2026-12-14 | WeasyPrint `pdf_render.render_cv_pdf`; `pdf_assets/ats.css`; example `data/cv/base.example.md`; Dockerfile pango/cairo/fonts; smoke `./scripts/render-example-cv.sh` |
 | [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `done` | 2026-12-15 | 2026-12-15 | MCP `get_application_context` / `save_generated_documents`; backend `generation.py` + `documents` + retry; Applied polls pending; smoke `scripts/mcp_generation_tools_smoke.py`; host-run API for SDK |
-| [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `todo` | | | |
+| [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `done` | 2026-12-16 | 2026-12-16 | `docs/workflow.md` daily loop + troubleshooting; dual-MCP examples (`docs/cursor-mcp.example.json`, `.cursor/mcp.json.example`); security notes keep `CURSOR_API_KEY` in `.env` only |
 | [15](SPECS/15-smoke-seed-and-readme.md) | Seed data, smoke test, root README | `todo` | | | |
 | [16](SPECS/16-local-openats-cv-audit.md) | Local OpenATS CV audit | `done` | 2026-12-15 | 2026-12-15 | [Offline workflow](docs/local-cv-audit.md); pinned OpenATS, compared a master candidate and two role variants against fixed job snapshots, verified PDF parsing; private artifacts under `data/tmp/cv-review/` |
 

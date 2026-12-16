@@ -82,9 +82,18 @@ uv run python ../scripts/mcp_job_tools_smoke.py
 uv run python ../scripts/mcp_generation_tools_smoke.py
 ```
 
-## Cursor connector draft
+## Cursor connector (dual MCP)
 
-Copy into a **local** `.cursor/mcp.json` (gitignored) or merge with HiringCafe later (SPEC-14). Example also at [`docs/cursor-mcp.example.json`](../docs/cursor-mcp.example.json):
+Daily loop + troubleshooting: [`docs/workflow.md`](../docs/workflow.md).
+
+Copy the dual-MCP example into a **local** `.cursor/mcp.json` (gitignored):
+
+```bash
+cp docs/cursor-mcp.example.json .cursor/mcp.json
+# or: cp .cursor/mcp.json.example .cursor/mcp.json
+```
+
+Committed examples ([`docs/cursor-mcp.example.json`](../docs/cursor-mcp.example.json), [`.cursor/mcp.json.example`](../.cursor/mcp.json.example)):
 
 ```json
 {
@@ -92,16 +101,20 @@ Copy into a **local** `.cursor/mcp.json` (gitignored) or merge with HiringCafe l
     "job-swipe": {
       "command": "uv",
       "args": ["run", "python", "-m", "mcp_server"],
-      "cwd": "/ABS/PATH/TO/localhost-job-finder-assistant/mcp_server",
+      "cwd": "${workspaceFolder}/mcp_server",
       "env": {
-        "API_BASE_URL": "http://localhost:8000"
+        "API_BASE_URL": "http://localhost:8000",
+        "DATA_DIR": "${workspaceFolder}/data"
       }
+    },
+    "hiringcafe": {
+      "url": "https://hiringcafe.com/api/mcp"
     }
   }
 }
 ```
 
-Replace `/ABS/PATH/TO/...` with your machine path. No secrets belong in the committed example.
+`${workspaceFolder}` is the repo root in Cursor. No secrets in these files — **`CURSOR_API_KEY` stays in `.env` only** (backend SDK), not in MCP `env`.
 
 ## Layout
 
@@ -144,6 +157,7 @@ default queue threshold 0.8.
 Yes-swipe starts a Cursor SDK `Agent.prompt` in the **host-run** API. That agent
 calls these tools once per application. Put `CURSOR_API_KEY` in `.env` (never commit it).
 
-## Out of scope (later specs)
+## Related docs
 
-- Final dual-MCP workflow docs → SPEC-14
+- Dual-MCP daily workflow → [`docs/workflow.md`](../docs/workflow.md)
+- Secrets / what not to commit → [`docs/security.md`](../docs/security.md)
