@@ -22,21 +22,23 @@ Architecture overview: [`architecture.md`](architecture.md). Decisions: [`decisi
    # or: cp .cursor/mcp.json.example .cursor/mcp.json
    ```
    Restart Cursor (or reload MCP). You should see tools from both **`hiringcafe`** (search) and **`job-swipe`** (ingest / score / generate helpers).
-4. **Stack** — from the repo root:
+4. **Stack** — from the repo root use the single entrypoint (Docker **db** + **web**, **host** FastAPI so Cursor SDK can spawn `mcp_server`):
    ```bash
-   docker compose up
+   ./scripts/start.sh
    ```
-   UI: `http://localhost:5173` · API: `http://localhost:8000/health`
+   UI: `http://localhost:5173` · API: `http://localhost:8000/health`  
+   Stop Docker services: `./scripts/start.sh down`  
+   Do **not** use plain `docker compose up` for generation — the containerized API cannot find `mcp_server` (you will see `mcp_server not found at /app/mcp_server`).
 
 ## Daily loop
 
 ### 1. Start the stack
 
 ```bash
-docker compose up
+./scripts/start.sh
 ```
 
-Keep Compose running while you search, swipe, and generate.
+Leave that terminal open (uvicorn stays in the foreground). Search, swipe, and generate against it.
 
 ### 2. Search → ingest → score (Cursor chat)
 
@@ -90,7 +92,8 @@ Copy-paste config: [`cursor-mcp.example.json`](cursor-mcp.example.json) · [`.cu
 | Empty swipe queue | Nothing scored ≥ threshold, or API down | Ingest + score in Cursor; check `MATCH_THRESHOLD`; `GET /api/jobs/queue` |
 | Local MCP tools missing | Bad `cwd` / `uv` not on PATH | Fix `.cursor/mcp.json` paths; `cd mcp_server && uv sync`; call `ping` |
 | Generation stuck `pending_generation` | SDK still running, or agent never saved | Wait; check API logs; Applied polls; if stuck, Retry |
-| Status `failed`, notes mention **CURSOR_API_KEY** | Key missing/empty in process env | Put key in **`.env` only**; restart API (`docker compose` / uvicorn). Never hardcode the key |
+| Status `failed`, **mcp_server not found at /app/...** | API running in Docker | Stop container API; use `./scripts/start.sh` (host uvicorn) |
+| Status `failed`, notes mention **CURSOR_API_KEY** | Key missing/empty in process env | Put key in **`.env` only**; restart via `./scripts/start.sh`. Never hardcode the key |
 | Status `failed`, notes mention **base.md** | No real CV on disk | Create `data/cv/base.md` (from `base.example.md`); retry |
 | PDF / files 404 | Path or render issue | Confirm `DATA_DIR` and `data/applications/<id>/`; check API logs |
 | Accidental key exposure | Key in git, chat, or mcp.json | Rotate at the Cursor dashboard; remove from git history if committed (ask before rewriting history) |

@@ -48,8 +48,8 @@ services:
       VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     ports:
       - "${WEB_PORT:-5173}:5173"
-    depends_on:
-      - api
+    # No depends_on api: daily use runs FastAPI on the host (./scripts/start.sh).
+    # Full `docker compose up` still starts api when requested explicitly.
 
 volumes:
   jobswipe_pgdata:

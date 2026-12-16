@@ -28,6 +28,18 @@ app.include_router(files.router)
 app.include_router(skill_profile.router)
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    """Friendly probe target (browsers/devtools hit `/`; UI lives on Vite :5173)."""
+    return {
+        "service": "job-swipe API",
+        "health": "/health",
+        "ready": "/ready",
+        "docs": "/docs",
+        "ui": "http://localhost:5173",
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}

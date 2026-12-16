@@ -31,7 +31,10 @@ def register(mcp: MCPServer) -> None:
         Rules for the rewrite that follows:
         - Never add skills, employers, dates, or years not in the base CV.
         - Mirror JD keywords only where the base CV already supports them.
-        - Keep a one-page CV when possible.
+        - Put contact details on their own labeled lines under the name
+          (Location, Phone, Email, LinkedIn, Website). Do not join them with pipes.
+        - Keep the base CV's section order and length so the PDF stays one page.
+          One fact per bullet, and no blank lines between bullets.
         - Write a cover letter only when needs_cover_letter is true.
         """
         if not application_id or not str(application_id).strip():

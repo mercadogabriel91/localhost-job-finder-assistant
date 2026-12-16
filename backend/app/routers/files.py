@@ -47,8 +47,10 @@ def download_application_file(
     if path is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found")
 
+    # PDFs are replaced in place at a stable URL. Do not let the browser keep an older render.
     return FileResponse(
         path,
         media_type=artifacts_service.media_type_for(kind),
         filename=path.name,
+        headers={"Cache-Control": "no-store"},
     )

@@ -75,5 +75,24 @@ if ! grep -qi "Alex Rivera" <<<"$TEXT"; then
   exit 1
 fi
 
-echo "OK: rendered $PDF (extractable text includes 'Alex Rivera')"
+if ! grep -q "Location:" <<<"$TEXT" || ! grep -q "Email:" <<<"$TEXT"; then
+  echo "FAIL: contact block was not stacked into labeled lines" >&2
+  echo "--- extracted ---" >&2
+  echo "$TEXT" >&2
+  exit 1
+fi
+
+PAGES="$(
+  cd "$ROOT/backend"
+  uv run python - <<PY
+from pypdf import PdfReader
+print(len(PdfReader("$PDF").pages))
+PY
+)"
+if [[ "$PAGES" != "1" ]]; then
+  echo "FAIL: example CV should stay on one page, got $PAGES" >&2
+  exit 1
+fi
+
+echo "OK: rendered $PDF (1 page, extractable name and labeled contact)"
 echo "$PDF"

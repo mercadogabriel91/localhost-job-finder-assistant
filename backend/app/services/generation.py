@@ -30,7 +30,12 @@ Steps (stop when done — do not touch any other application):
 1. Call get_application_context once with this application_id.
 2. Rewrite the CV as truthful Markdown: rephrase/reorder only. Never add skills,
    employers, dates, or years that are not in the base CV. Mirror JD keywords
-   only where the base CV already supports them. Prefer one page.
+   only where the base CV already supports them.
+   Put contact details on their own labeled lines directly under the name
+   (Location, Phone, Email, LinkedIn, Website). Do not join them with pipes.
+   Keep the base CV's section order and length. One fact per bullet, and no
+   blank lines between bullets. The PDF template fits that length on one page;
+   do not add sections or bullets that would spill onto a second page.
 3. Write a cover letter only when needs_cover_letter is true.
 4. Call save_generated_documents with application_id, cv_markdown, and
    cover_markdown when a cover letter was required.

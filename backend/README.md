@@ -72,8 +72,9 @@ Yes-swipe returns immediately, then a background worker starts one Cursor SDK
 `Agent.prompt` per application (local MCP loads the JD + `data/cv/base.md`).
 
 **Host-run API is required for generation** (Docker `api` cannot spawn the local
-Cursor agent + `mcp_server` against the repo). Keep `db` in Compose; run uvicorn
-on the host as above.
+Cursor agent + `mcp_server` against the repo). Prefer the repo entrypoint
+`./scripts/start.sh` (Compose `db`+`web`, host uvicorn). Or keep `db` in Compose
+and run uvicorn on the host as above.
 
 | Env | Purpose |
 |-----|---------|

@@ -1,54 +1,77 @@
-/* ATS-friendly single-column CV / cover letter styles (SPEC-12). */
+/* ATS-friendly single-column CV / cover letter styles (SPEC-12).
+   Density targets one Letter page for a CV the length of the base resume.
+   Side margins stay at 0.55in so parsers do not treat text as running into the edge. */
 @page {
   size: Letter;
-  margin: 0.7in 0.75in;
+  margin: 0.42in 0.55in;
 }
 
 html {
-  font-size: 11pt;
+  font-size: 9.5pt;
 }
 
 body {
   font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
   color: #111;
-  line-height: 1.35;
+  line-height: 1.12;
   margin: 0;
 }
 
 h1 {
-  font-size: 18pt;
+  font-size: 15pt;
   font-weight: 700;
-  margin: 0 0 0.25em;
-  letter-spacing: 0.01em;
+  margin: 0 0 0.1em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.05;
 }
 
 h2 {
-  font-size: 12pt;
+  font-size: 10.5pt;
   font-weight: 700;
-  margin: 1.1em 0 0.35em;
-  padding-bottom: 0.15em;
-  border-bottom: 1pt solid #333;
+  margin: 0.32em 0 0.08em;
+  padding-bottom: 0.04em;
+  border-bottom: 0.6pt solid #222;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  line-height: 1.1;
+  break-after: avoid;
 }
 
 h3 {
-  font-size: 11pt;
+  font-size: 10pt;
   font-weight: 700;
-  margin: 0.75em 0 0.15em;
+  margin: 0.2em 0 0;
+  line-height: 1.1;
+  break-after: avoid;
 }
 
 p {
-  margin: 0.35em 0;
+  margin: 0.04em 0 0.06em;
 }
 
 ul, ol {
-  margin: 0.25em 0 0.5em;
-  padding-left: 1.25em;
+  margin: 0.02em 0 0.12em;
+  padding-left: 1.1em;
 }
 
 li {
-  margin: 0.15em 0;
+  margin: 0.02em 0;
+  break-inside: avoid;
+}
+
+/* Name + labeled contact stack (Location / Phone / Email / links). */
+ul.contact {
+  list-style: none;
+  margin: 0 0 0.15em;
+  padding: 0;
+}
+
+ul.contact li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.22;
+  font-size: 9.5pt;
 }
 
 a {
@@ -66,8 +89,9 @@ hr {
   margin: 0.8em 0;
 }
 
-/* Contact line under name often rendered as a short paragraph */
+/* Contact line under name when it was not recognized as a header block. */
 h1 + p {
   margin-top: 0;
-  font-size: 10pt;
+  font-size: 9.5pt;
+  line-height: 1.22;
 }
