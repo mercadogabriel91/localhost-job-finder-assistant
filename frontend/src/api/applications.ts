@@ -33,6 +33,12 @@ export function markApplied(
   return api.patchApplication(applicationId, { status: "applied" });
 }
 
+export function retryGenerate(
+  applicationId: string,
+): Promise<{ application_id: string; status: string; detail: string }> {
+  return api.retryGenerate(applicationId);
+}
+
 export function applicationFileUrl(
   applicationId: string,
   kind: ArtifactKind,

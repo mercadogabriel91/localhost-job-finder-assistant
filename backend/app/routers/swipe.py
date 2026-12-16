@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.schemas.swipe import SwipeOut, SwipeRequest
+from app.services import generation as generation_service
 from app.services import swipe as swipe_service
 
 router = APIRouter(prefix="/api/swipe", tags=["swipe"])
@@ -28,6 +29,10 @@ def create_swipe(body: SwipeRequest, db: Session = Depends(get_db)) -> SwipeOut:
             status_code=status.HTTP_409_CONFLICT,
             detail="Job already has a swipe decision",
         )
+
+    # Enqueue after commit (record_swipe already committed). Response does not wait.
+    if application is not None:
+        generation_service.enqueue_generation(application.id)
 
     return SwipeOut(
         id=swipe.id,

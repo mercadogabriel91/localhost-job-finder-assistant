@@ -66,6 +66,31 @@ set -a && source ../.env && set +a
 uv run uvicorn app.main:app --reload --port 8000
 ```
 
+### CV / cover generation (SPEC-13)
+
+Yes-swipe returns immediately, then a background worker starts one Cursor SDK
+`Agent.prompt` per application (local MCP loads the JD + `data/cv/base.md`).
+
+**Host-run API is required for generation** (Docker `api` cannot spawn the local
+Cursor agent + `mcp_server` against the repo). Keep `db` in Compose; run uvicorn
+on the host as above.
+
+| Env | Purpose |
+|-----|---------|
+| `CURSOR_API_KEY` | Cursor dashboard user key (`.env` only; empty in `.env.example`) |
+| `CURSOR_MODEL` | Default `composer-2.5` with SDK `fast=false` |
+| `API_BASE_URL` | Callback URL for the spawned MCP (`http://localhost:8000`) |
+| `REPO_ROOT` | Optional; auto-discovered via `AGENTS.md` when empty |
+
+Retry: `POST /api/applications/{id}/generate` (pending or failed).
+MCP save path: `POST /api/applications/{id}/documents`.
+
+Smoke (MCP tools only — no SDK key needed):
+
+```bash
+cd mcp_server && uv run python ../scripts/mcp_generation_tools_smoke.py
+```
+
 ## Migrations
 
 Start Postgres, then apply:

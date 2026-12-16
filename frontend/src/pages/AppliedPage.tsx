@@ -3,6 +3,7 @@ import { ApiError } from "../api/client";
 import {
   listApplications,
   markApplied,
+  retryGenerate,
 } from "../api/applications";
 import type { Application, ApplicationStatus } from "../api/types";
 import { ApplicationRow } from "../components/ApplicationRow";
@@ -19,12 +20,15 @@ const FILTERS: { value: StatusFilter; label: string }[] = [
   { value: "failed", label: "Failed" },
 ];
 
+const POLL_MS = 3000;
+
 export function AppliedPage() {
   const [items, setItems] = useState<Application[]>([]);
   const [filter, setFilter] = useState<StatusFilter>("all");
   const [loadState, setLoadState] = useState<LoadState>("loading");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [markingId, setMarkingId] = useState<string | null>(null);
+  const [retryingId, setRetryingId] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -58,6 +62,37 @@ export function AppliedPage() {
       cancelled = true;
     };
   }, [filter]);
+
+  // Poll while any visible row is pending_generation; stop when none remain.
+  const hasPending = items.some((row) => row.status === "pending_generation");
+
+  useEffect(() => {
+    if (!hasPending || loadState === "error") return;
+
+    let cancelled = false;
+
+    async function poll() {
+      try {
+        const res = await listApplications(
+          filter === "all" ? undefined : filter,
+        );
+        if (cancelled) return;
+        setItems(res.items);
+        setLoadState("ready");
+      } catch {
+        // Keep showing the last good list; next tick retries.
+      }
+    }
+
+    const id = window.setInterval(() => {
+      void poll();
+    }, POLL_MS);
+
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, [hasPending, filter, loadState]);
 
   async function refreshList() {
     setLoadState("loading");
@@ -113,11 +148,40 @@ export function AppliedPage() {
     }
   }
 
+  async function handleRetryGenerate(applicationId: string) {
+    setRetryingId(applicationId);
+    setErrorMessage(null);
+    try {
+      await retryGenerate(applicationId);
+      setItems((prev) =>
+        prev.map((row) =>
+          row.id === applicationId
+            ? {
+                ...row,
+                status: "pending_generation",
+                notes: null,
+              }
+            : row,
+        ),
+      );
+    } catch (err) {
+      setErrorMessage(
+        err instanceof ApiError
+          ? err.message
+          : err instanceof Error
+            ? err.message
+            : "Could not retry generation",
+      );
+    } finally {
+      setRetryingId(null);
+    }
+  }
+
   const emptyCopy =
     filter === "pending_generation"
       ? {
           title: "Nothing pending",
-          body: "Swipe yes on jobs to queue packets. Ask Cursor to process the generation queue when items appear here.",
+          body: "Swipe yes on jobs to queue packets. Generation starts automatically in the background.",
         }
       : filter === "ready"
         ? {
@@ -132,11 +196,11 @@ export function AppliedPage() {
           : filter === "failed"
             ? {
                 title: "No failed packets",
-                body: "Failed generations will list here so you can retry with Cursor.",
+                body: "Failed generations list here — use Retry, or check CURSOR_API_KEY / data/cv/base.md.",
               }
             : {
                 title: "No applications yet",
-                body: "Swipe yes on the deck to create packets. Pending ones need Cursor to run the generation queue.",
+                body: "Swipe yes on the deck to create packets. Pending ones generate automatically.",
               };
 
   return (
@@ -216,7 +280,9 @@ export function AppliedPage() {
               <ApplicationRow
                 application={app}
                 marking={markingId === app.id}
+                retrying={retryingId === app.id}
                 onMarkApplied={handleMarkApplied}
+                onRetryGenerate={handleRetryGenerate}
               />
             </li>
           ))}
@@ -225,6 +291,11 @@ export function AppliedPage() {
 
       {items.length > 0 ? (
         <div className="applied-footer">
+          {hasPending ? (
+            <p className="applied-polling-hint" aria-live="polite">
+              Waiting for generation… list updates automatically.
+            </p>
+          ) : null}
           <button
             type="button"
             className="btn btn-secondary btn-sm"

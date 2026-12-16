@@ -108,6 +108,14 @@ export const api = {
     });
   },
 
+  retryGenerate(
+    applicationId: string,
+  ): Promise<{ application_id: string; status: string; detail: string }> {
+    return request(`/api/applications/${applicationId}/generate`, {
+      method: "POST",
+    });
+  },
+
   /** Absolute URL for artifact download (browser navigation / link href). */
   applicationFileUrl(applicationId: string, kind: ArtifactKind): string {
     return `${apiBaseUrl()}/api/applications/${applicationId}/files/${kind}`;

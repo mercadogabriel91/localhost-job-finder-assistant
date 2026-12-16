@@ -62,8 +62,10 @@ Or against the module entrypoint via the inspector’s command UI:
 - Args: `run` `python` `-m` `mcp_server`
 - Cwd: `…/mcp_server`
 
-You should see **`ping`** plus job tools: `ingest_jobs`, `update_job_score`,
-`list_unscored_jobs`, `get_job`, `get_skill_profile`. Calling `ping` returns roughly:
+You should see **`ping`**, job tools, and generation tools:
+`ingest_jobs`, `update_job_score`, `list_unscored_jobs`, `get_job`,
+`get_skill_profile`, `get_application_context`, `save_generated_documents`,
+`list_pending_generations`. Calling `ping` returns roughly:
 
 ```json
 { "ok": true, "api_base": "http://localhost:8000" }
@@ -76,6 +78,8 @@ cd mcp_server
 uv run python ../scripts/mcp_ping_smoke.py
 # With API up (docker compose): full ingest → score → queue check
 uv run python ../scripts/mcp_job_tools_smoke.py
+# Generation tools (yes-swipe + save PDF; no Cursor SDK key required)
+uv run python ../scripts/mcp_generation_tools_smoke.py
 ```
 
 ## Cursor connector draft
@@ -112,7 +116,8 @@ mcp_server/                 ← uv project
     ├── config.py           ← API_BASE_URL, DATA_DIR
     ├── server.py           ← MCPServer + ping
     └── tools/
-        └── jobs.py         ← ingest / score / list / get / skill_profile
+        ├── jobs.py         ← ingest / score / list / get / skill_profile
+        └── generation.py   ← application context + save documents
 ```
 
 ## Job tools (SPEC-11)
@@ -128,7 +133,17 @@ mcp_server/                 ← uv project
 Scoring notes (also in tool descriptions): do not invent skills; prefer remote SWE;
 default queue threshold 0.8.
 
+## Generation tools (SPEC-13)
+
+| Tool | Calls |
+|------|--------|
+| `get_application_context` | `GET /api/applications/{id}` + read `data/cv/base.md` |
+| `save_generated_documents` | `POST /api/applications/{id}/documents` (write MD, render PDF) |
+| `list_pending_generations` | `GET /api/applications?status=pending_generation` (summaries only) |
+
+Yes-swipe starts a Cursor SDK `Agent.prompt` in the **host-run** API. That agent
+calls these tools once per application. Put `CURSOR_API_KEY` in `.env` (never commit it).
+
 ## Out of scope (later specs)
 
-- CV / cover generation tools → SPEC-13
 - Final dual-MCP workflow docs → SPEC-14

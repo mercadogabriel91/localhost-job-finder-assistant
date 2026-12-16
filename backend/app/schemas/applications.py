@@ -81,3 +81,16 @@ class ApplicationPatch(BaseModel):
         if value not in _ALLOWED_STATUSES:
             raise ValueError(f"status must be one of {sorted(_ALLOWED_STATUSES)}")
         return value
+
+
+class GeneratedDocumentsIn(BaseModel):
+    """Markdown produced by the Cursor SDK agent (MCP save_generated_documents)."""
+
+    cv_markdown: str
+    cover_markdown: str | None = None
+
+
+class GenerateAccepted(BaseModel):
+    application_id: UUID
+    status: str
+    detail: str = "generation enqueued"

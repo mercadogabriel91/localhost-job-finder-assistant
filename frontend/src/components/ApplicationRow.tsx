@@ -47,13 +47,17 @@ function formatDate(iso: string): string {
 type ApplicationRowProps = {
   application: Application;
   marking: boolean;
+  retrying: boolean;
   onMarkApplied: (id: string) => void;
+  onRetryGenerate: (id: string) => void;
 };
 
 export function ApplicationRow({
   application,
   marking,
+  retrying,
   onMarkApplied,
+  onRetryGenerate,
 }: ApplicationRowProps) {
   const { job } = application;
   const title = job.title?.trim() || "Untitled role";
@@ -65,6 +69,9 @@ export function ApplicationRow({
   const hasCoverMd = Boolean(application.cover_md_path);
   const canMarkApplied =
     application.status === "ready" || application.status === "failed";
+  const canRetry =
+    application.status === "failed" ||
+    application.status === "pending_generation";
 
   return (
     <article
@@ -98,15 +105,16 @@ export function ApplicationRow({
 
       {application.status === "pending_generation" ? (
         <p className="app-row-hint">
-          Packet not ready yet. Ask Cursor to process the generation queue, then
-          refresh this list.
+          Generating CV{application.needs_cover_letter ? " and cover letter" : ""}
+          … this page updates when the PDF is ready.
         </p>
       ) : null}
 
       {application.status === "failed" ? (
         <p className="app-row-hint app-row-hint-error">
-          Generation failed. Ask Cursor to retry, or open the employer page and
-          apply with your base CV.
+          {application.notes?.trim()
+            ? application.notes
+            : "Generation failed. Retry, or apply with your base CV from the employer page."}
         </p>
       ) : null}
 
@@ -154,6 +162,17 @@ export function ApplicationRow({
         ) : (
           <span className="app-row-missing">No apply URL</span>
         )}
+
+        {canRetry ? (
+          <button
+            type="button"
+            className="btn btn-secondary btn-sm"
+            disabled={retrying}
+            onClick={() => onRetryGenerate(application.id)}
+          >
+            {retrying ? "Retrying…" : "Retry generate"}
+          </button>
+        ) : null}
 
         {canMarkApplied ? (
           <button
