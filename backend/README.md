@@ -47,7 +47,9 @@ Smoke (example fictional CV → temp PDF + text extract check):
 Render any Markdown locally (API image has WeasyPrint system libs; host needs Pango/Cairo fonts):
 
 ```bash
-# via Docker (recommended)
+# via Docker (recommended). Rebuild so the image has current WeasyPrint deps;
+# Compose also mounts ./backend/app so the renderer/CSS match the repo.
+docker compose build api
 docker compose run --rm --no-deps \
   -v "$(pwd)/data:/data:ro" -v /tmp:/out \
   api uv run python -m app.services.pdf_render \

@@ -17,7 +17,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | [09](SPECS/09-applied-gallery-ui.md) | Applied jobs gallery UI | `done` | 2026-12-10 | 2026-12-10 | `AppliedPage` + `ApplicationRow`; `api/applications.ts`; status filter tabs; file links via `applicationFileUrl`; mark applied PATCH |
 | [10](SPECS/10-mcp-server-skeleton.md) | Local MCP server skeleton | `done` | 2026-12-10 | 2026-12-10 | `mcp_server/` MCPServer (mcp 2.x) stdio + `ping`; `API_BASE_URL`; README + `scripts/run-mcp.sh` + `scripts/mcp_ping_smoke.py`; draft `docs/cursor-mcp.example.json` |
 | [11](SPECS/11-mcp-job-tools.md) | MCP tools: ingest + score jobs | `done` | 2026-12-14 | 2026-12-14 | MCP tools in `mcp_server/tools/jobs.py`; `GET /api/jobs?unscored=true`; `GET /api/skill-profile`; PATCH auto-queues ≥ threshold; smoke: `scripts/mcp_job_tools_smoke.py` |
-| [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `done` | 2026-12-14 | 2026-12-14 | WeasyPrint `pdf_render.render_cv_pdf`; `pdf_assets/ats.css`; example `data/cv/base.example.md`; Dockerfile pango/cairo/fonts; smoke `./scripts/render-example-cv.sh`. 2026-12-16: header contact renders as a vertical labeled stack; tighter Letter layout so a base-length CV stays one page |
+| [12](SPECS/12-cv-pdf-pipeline.md) | Markdown CV → ATS PDF pipeline | `done` | 2026-12-14 | 2026-12-14 | WeasyPrint `pdf_render.render_cv_pdf`; `pdf_assets/ats.css`; example `data/cv/base.example.md`; Dockerfile pango/cairo/fonts; smoke `./scripts/render-example-cv.sh`. 2026-12-16: header contact renders as a vertical labeled stack; tighter Letter layout so a base-length CV stays one page. 2026-12-22: rebuilt stale `api` image; Compose mounts `./backend/app` so Docker PDF renders use the current template |
 | [13](SPECS/13-mcp-generation-tools.md) | MCP tools: CV/cover generation | `done` | 2026-12-15 | 2026-12-15 | MCP `get_application_context` / `save_generated_documents`; backend `generation.py` + `documents` + retry; Applied polls pending; smoke `scripts/mcp_generation_tools_smoke.py`; host-run API for SDK |
 | [14](SPECS/14-cursor-wiring-and-workflow.md) | Cursor MCP wiring + daily workflow | `done` | 2026-12-16 | 2026-12-16 | `docs/workflow.md` daily loop + troubleshooting; dual-MCP examples (`docs/cursor-mcp.example.json`, `.cursor/mcp.json.example`); security notes keep `CURSOR_API_KEY` in `.env` only |
 | [15](SPECS/15-smoke-seed-and-readme.md) | Seed data, smoke test, root README | `done` | 2026-12-16 | 2026-12-16 | Root `README.md`; `scripts/seed_demo.py` (4 high + 1 low); `scripts/smoke.sh` passes; post-hoc `scripts/start.sh` (host API + compose db/web) + workflow/README entrypoint |
@@ -34,6 +34,7 @@ Statuses: `todo` | `in_progress` | `done` | `blocked`
 | 2026-12-09 | Git remote | `origin` = `git@github.com:mercadogabriel91/localhost-job-finder-assistant.git` (cloned; initial push pending first commit) |
 | 2026-12-09 | Secrets policy | Never commit `.env`, real CV, application PDFs/MD, keys; see `docs/security.md` + hardened `.gitignore` |
 | 2026-12-09 | Postgres host port | Default `POSTGRES_PORT=5433` (compose → container 5432) to avoid macOS Homebrew Postgres on 5432 |
+| 2026-12-22 | Docker PDF template drift | `api` image is rebuilt after renderer/CSS changes; Compose mounts `./backend/app` so container renders cannot keep an old CV layout |
 
 ## How to pick work
 
